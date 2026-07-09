@@ -49,12 +49,49 @@ const legacyQuestions = [
   },
 ];
 
+const craftQuestions = [
+  {
+    question: "What type of work do you personally enjoy doing the most?",
+    helper: "Think about the work that makes you feel locked in — the jobs where the craft actually feels good.",
+  },
+  {
+    question: "What type of projects does Carreon Construction do best?",
+    helper:
+      "This could be additions, bathrooms, remodels, framing, roofing, sheetrock, painting, full homes, man caves, or custom rooms.",
+  },
+  {
+    question: "What projects usually make the most money or feel most worth the effort?",
+    helper: "Think about the jobs that are profitable, smooth, respected, and worth saying yes to again.",
+  },
+  {
+    question: "What projects drain the most time, energy, or patience?",
+    helper: "Be honest here. Some jobs make money but create stress. Some jobs are not worth the headache.",
+  },
+  {
+    question: "What do you want the company to be known for over the next few years?",
+    helper:
+      "This is about positioning. If people in Acadiana knew Carreon Construction for one main thing, what should that be?",
+  },
+  {
+    question: "Which projects do you want more of?",
+    helper: "These are the jobs the future website, estimate system, photos, and content should help attract.",
+  },
+  {
+    question: "Which projects do you want less of?",
+    helper: "These are the jobs the system should help filter out or deprioritize.",
+  },
+];
+
 function scrollToLegacy() {
   document.getElementById("legacy-section")?.scrollIntoView({ behavior: "smooth" });
 }
 
 function scrollToCraft() {
   document.getElementById("craft-section")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function scrollToBusinessReality() {
+  document.getElementById("business-reality-section")?.scrollIntoView({ behavior: "smooth" });
 }
 
 function BackgroundAtmosphere() {
@@ -100,14 +137,14 @@ function ValueCard({ title, copy, Icon, delay }) {
   );
 }
 
-function ProgressBar({ current, total }) {
+function ProgressBar({ current, total, label }) {
   const progress = ((current + 1) / total) * 100;
 
   return (
     <div className="w-full">
       <div className="mb-3 flex items-center justify-between gap-4 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-zinc-400 sm:text-xs">
         <span className="text-legacyGold">
-          Legacy Question {current + 1} of {total}
+          {label} Question {current + 1} of {total}
         </span>
         <span>{Math.round(progress)}%</span>
       </div>
@@ -121,7 +158,18 @@ function ProgressBar({ current, total }) {
   );
 }
 
-function QuestionCard({ activeQuestion, answer, currentIndex, total, onAnswerChange, onBack, onNext }) {
+function QuestionCard({
+  activeQuestion,
+  answer,
+  currentIndex,
+  total,
+  progressLabel,
+  finalButtonLabel,
+  answerLabel,
+  onAnswerChange,
+  onBack,
+  onNext,
+}) {
   const isFirst = currentIndex === 0;
   const isFinal = currentIndex === total - 1;
 
@@ -135,14 +183,14 @@ function QuestionCard({ activeQuestion, answer, currentIndex, total, onAnswerCha
       <div className="absolute -bottom-28 -left-24 h-56 w-56 rounded-full bg-ember/20 blur-3xl" />
 
       <div className="relative">
-        <ProgressBar current={currentIndex} total={total} />
+        <ProgressBar current={currentIndex} total={total} label={progressLabel} />
         <h3 className="mt-8 text-2xl font-semibold leading-tight text-white sm:text-4xl lg:text-5xl">
           {activeQuestion.question}
         </h3>
         <p className="mt-5 max-w-3xl text-sm leading-7 text-zinc-300 sm:text-base">{activeQuestion.helper}</p>
 
         <label className="mt-8 block">
-          <span className="sr-only">Legacy answer</span>
+          <span className="sr-only">{answerLabel}</span>
           <textarea
             value={answer}
             onChange={(event) => onAnswerChange(event.target.value)}
@@ -166,7 +214,7 @@ function QuestionCard({ activeQuestion, answer, currentIndex, total, onAnswerCha
             onClick={onNext}
             className="group inline-flex min-h-12 items-center justify-center gap-3 border border-legacyGold/60 bg-legacyGold px-5 py-3 text-sm font-bold uppercase tracking-[0.14em] text-black shadow-[0_0_34px_rgba(212,166,74,0.24)] transition duration-300 hover:-translate-y-0.5 hover:border-[#efc96d] hover:bg-[#e4bd67] focus:outline-none focus:ring-2 focus:ring-legacyGold focus:ring-offset-2 focus:ring-offset-obsidian sm:w-auto"
           >
-            {isFinal ? "Complete Legacy Section" : "Next"}
+            {isFinal ? finalButtonLabel : "Next"}
             {isFinal ? (
               <Check size={17} strokeWidth={2.3} />
             ) : (
@@ -198,6 +246,53 @@ function LegacyCompletion() {
         className="relative mt-9 inline-flex min-h-14 items-center justify-center gap-3 border border-legacyGold/65 bg-legacyGold px-6 py-4 text-sm font-bold uppercase tracking-[0.14em] text-black shadow-[0_0_36px_rgba(212,166,74,0.24)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#e4bd67] focus:outline-none focus:ring-2 focus:ring-legacyGold focus:ring-offset-2 focus:ring-offset-obsidian sm:px-8"
       >
         Continue to The Craft
+        <ArrowDown size={18} strokeWidth={2.2} />
+      </button>
+    </div>
+  );
+}
+
+function NicheInsight() {
+  return (
+    <aside className="relative mx-auto mt-9 max-w-4xl overflow-hidden border border-legacyGold/25 bg-[#110d0b]/75 p-5 text-left shadow-[0_24px_90px_rgba(0,0,0,0.34)] backdrop-blur-md sm:p-7">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-legacyGold/75 to-transparent" />
+      <div className="absolute -right-20 -top-24 h-48 w-48 rounded-full bg-legacyGold/10 blur-3xl" />
+      <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-legacyGold/45 bg-black/35 text-legacyGold shadow-[0_0_30px_rgba(212,166,74,0.16)]">
+          <Hammer size={21} strokeWidth={1.9} />
+        </div>
+        <div>
+          <h3 className="text-lg font-semibold text-white sm:text-xl">The Strongest Starting Niche</h3>
+          <p className="mt-3 text-sm leading-7 text-zinc-300 sm:text-base sm:leading-8">
+            Based on what we’ve talked about, the clearest opportunity is home additions, bathrooms, extra
+            rooms, man caves, remodel expansions, and custom spaces — helping homeowners turn the home they
+            already have into the home they actually need.
+          </p>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+function CraftCompletion() {
+  return (
+    <div className="question-card relative mt-10 overflow-hidden border border-legacyGold/25 bg-[#0d0c0b]/85 p-6 text-center shadow-[0_30px_130px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-10 lg:p-12">
+      <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-legacyGold to-transparent" />
+      <div className="absolute left-1/2 top-8 h-36 w-36 -translate-x-1/2 rounded-full bg-legacyGold/15 blur-3xl" />
+      <div className="relative mx-auto flex h-16 w-16 items-center justify-center border border-legacyGold/50 bg-black/35 text-legacyGold shadow-[0_0_44px_rgba(212,166,74,0.22)]">
+        <Check size={28} strokeWidth={2} />
+      </div>
+      <h3 className="relative mt-7 text-3xl font-semibold text-white sm:text-5xl">Craft Direction Captured</h3>
+      <p className="relative mx-auto mt-6 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">
+        These answers will help shape the services, website structure, estimate workflow, project gallery, and
+        brand positioning for Carreon Construction’s next chapter.
+      </p>
+      <button
+        type="button"
+        onClick={scrollToBusinessReality}
+        className="relative mt-9 inline-flex min-h-14 items-center justify-center gap-3 border border-legacyGold/65 bg-legacyGold px-6 py-4 text-sm font-bold uppercase tracking-[0.14em] text-black shadow-[0_0_36px_rgba(212,166,74,0.24)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#e4bd67] focus:outline-none focus:ring-2 focus:ring-legacyGold focus:ring-offset-2 focus:ring-offset-obsidian sm:px-8"
+      >
+        Continue to Business Reality
         <ArrowDown size={18} strokeWidth={2.2} />
       </button>
     </div>
@@ -313,6 +408,9 @@ function LegacySection() {
             answer={answers[currentIndex]}
             currentIndex={currentIndex}
             total={legacyQuestions.length}
+            progressLabel="Legacy"
+            finalButtonLabel="Complete Legacy Section"
+            answerLabel="Legacy answer"
             onAnswerChange={updateAnswer}
             onBack={goBack}
             onNext={goNext}
@@ -323,10 +421,85 @@ function LegacySection() {
   );
 }
 
-function CraftPlaceholder() {
+function CraftSection() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [answers, setAnswers] = useState(() => craftQuestions.map(() => ""));
+  const [isComplete, setIsComplete] = useState(false);
+  const activeQuestion = craftQuestions[currentIndex];
+
+  function updateAnswer(value) {
+    setAnswers((currentAnswers) =>
+      currentAnswers.map((currentAnswer, index) => (index === currentIndex ? value : currentAnswer)),
+    );
+  }
+
+  function goBack() {
+    setCurrentIndex((index) => Math.max(0, index - 1));
+  }
+
+  function goNext() {
+    if (currentIndex === craftQuestions.length - 1) {
+      setIsComplete(true);
+      return;
+    }
+
+    setCurrentIndex((index) => Math.min(craftQuestions.length - 1, index + 1));
+  }
+
   return (
     <section
       id="craft-section"
+      className="relative isolate flex min-h-screen items-center border-t border-white/10 bg-[#0a0908] px-5 py-20 sm:px-8 lg:px-10"
+    >
+      <BackgroundAtmosphere />
+      <div className="relative z-10 mx-auto w-full max-w-5xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="mb-4 text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-legacyGold/85 sm:text-xs">
+            Section 3: The Craft
+          </p>
+          <h2 className="text-3xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
+            The Craft That Built the Reputation
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">
+            Now we define the work Carreon Construction should be known for — the projects that carry the most
+            pride, profit, and potential.
+          </p>
+        </div>
+
+        <div className="mx-auto mt-9 max-w-4xl border-l border-legacyGold/35 bg-white/[0.035] px-5 py-5 text-left shadow-[0_20px_90px_rgba(0,0,0,0.28)] backdrop-blur-md sm:px-7 sm:py-6">
+          <p className="text-sm leading-7 text-zinc-300 sm:text-base sm:leading-8">
+            Strong companies are built around the work they do best. This section is about separating what
+            Carreon Construction can do from what it should become known for.
+          </p>
+        </div>
+
+        <NicheInsight />
+
+        {isComplete ? (
+          <CraftCompletion />
+        ) : (
+          <QuestionCard
+            activeQuestion={activeQuestion}
+            answer={answers[currentIndex]}
+            currentIndex={currentIndex}
+            total={craftQuestions.length}
+            progressLabel="Craft"
+            finalButtonLabel="Complete Craft Section"
+            answerLabel="Craft answer"
+            onAnswerChange={updateAnswer}
+            onBack={goBack}
+            onNext={goNext}
+          />
+        )}
+      </div>
+    </section>
+  );
+}
+
+function BusinessRealityPlaceholder() {
+  return (
+    <section
+      id="business-reality-section"
       className="relative isolate flex min-h-screen items-center border-t border-white/10 bg-[#090808] px-5 py-20 sm:px-8 lg:px-10"
     >
       <BackgroundAtmosphere />
@@ -334,10 +507,10 @@ function CraftPlaceholder() {
         <p className="mb-4 text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-legacyGold/85 sm:text-xs">
           Intake Preview
         </p>
-        <h2 className="text-3xl font-semibold text-white sm:text-5xl">Section 3: The Craft</h2>
+        <h2 className="text-3xl font-semibold text-white sm:text-5xl">Section 4: Business Reality</h2>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">
-          Next, we’ll define the type of work Kane enjoys most, what Carreon Construction does best, and
-          which projects should become the company’s strongest niche.
+          Next, we’ll identify the bottlenecks, admin stress, estimating delays, lead issues, and business-side
+          problems that slow Kane down.
         </p>
       </div>
     </section>
@@ -349,7 +522,8 @@ export default function App() {
     <main className="min-h-screen bg-obsidian text-white">
       <IntroSection />
       <LegacySection />
-      <CraftPlaceholder />
+      <CraftSection />
+      <BusinessRealityPlaceholder />
     </main>
   );
 }
