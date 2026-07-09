@@ -82,6 +82,37 @@ const craftQuestions = [
   },
 ];
 
+const businessRealityQuestions = [
+  {
+    question: "What parts of the business side slow you down the most right now?",
+    helper: "Think about estimating, calls, texts, scheduling, ordering, paperwork, invoicing, photos, or follow-ups.",
+  },
+  {
+    question: "Where do estimates usually get delayed, missed, or harder than they should be?",
+    helper: "This could be material pricing, scope details, measurements, customer communication, or not having a repeatable template.",
+  },
+  {
+    question: "How are leads and new job requests coming in today?",
+    helper: "List where people find you now — referrals, Facebook, phone calls, texts, past customers, builders, friends, or walk-ups.",
+  },
+  {
+    question: "What happens after someone reaches out about a project?",
+    helper: "Describe the real process from first message to quote, follow-up, yes, no, or silence.",
+  },
+  {
+    question: "What admin work do you wish you did not have to keep in your head?",
+    helper: "Think about reminders, job notes, customer details, unpaid invoices, receipts, materials, photos, and next steps.",
+  },
+  {
+    question: "What tools are you using now to run the business?",
+    helper: "This can include QuickBooks, notes, texts, paper, spreadsheets, email, photo albums, calendars, or anything else.",
+  },
+  {
+    question: "What would make the business feel lighter without changing the craft?",
+    helper: "Focus on the support system Kane needs around the work — not replacing the hands-on part that matters.",
+  },
+];
+
 function scrollToLegacy() {
   document.getElementById("legacy-section")?.scrollIntoView({ behavior: "smooth" });
 }
@@ -92,6 +123,10 @@ function scrollToCraft() {
 
 function scrollToBusinessReality() {
   document.getElementById("business-reality-section")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function scrollToBlueprint() {
+  document.getElementById("blueprint-section")?.scrollIntoView({ behavior: "smooth" });
 }
 
 function BackgroundAtmosphere() {
@@ -299,6 +334,54 @@ function CraftCompletion() {
   );
 }
 
+function BusinessRealityInsight() {
+  return (
+    <aside className="relative mx-auto mt-9 max-w-4xl overflow-hidden border border-legacyGold/25 bg-[#100d0c]/75 p-5 text-left shadow-[0_24px_90px_rgba(0,0,0,0.34)] backdrop-blur-md sm:p-7">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-legacyGold/75 to-transparent" />
+      <div className="absolute -right-20 -top-24 h-48 w-48 rounded-full bg-ember/20 blur-3xl" />
+      <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-legacyGold/45 bg-black/35 text-legacyGold shadow-[0_0_30px_rgba(212,166,74,0.16)]">
+          <DraftingCompass size={21} strokeWidth={1.9} />
+        </div>
+        <div>
+          <h3 className="text-lg font-semibold text-white sm:text-xl">The Hidden Weight</h3>
+          <p className="mt-3 text-sm leading-7 text-zinc-300 sm:text-base sm:leading-8">
+            The goal is not to make Kane less hands-on. It is to find the invisible load around the craft —
+            the estimates, admin, follow-ups, photos, calls, and scattered details that make good work harder
+            to keep moving.
+          </p>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+function BusinessRealityCompletion() {
+  return (
+    <div className="question-card relative mt-10 overflow-hidden border border-legacyGold/25 bg-[#0d0c0b]/85 p-6 text-center shadow-[0_30px_130px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-10 lg:p-12">
+      <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-legacyGold to-transparent" />
+      <div className="absolute left-1/2 top-8 h-36 w-36 -translate-x-1/2 rounded-full bg-legacyGold/15 blur-3xl" />
+      <div className="relative mx-auto flex h-16 w-16 items-center justify-center border border-legacyGold/50 bg-black/35 text-legacyGold shadow-[0_0_44px_rgba(212,166,74,0.22)]">
+        <Check size={28} strokeWidth={2} />
+      </div>
+      <h3 className="relative mt-7 text-3xl font-semibold text-white sm:text-5xl">Business Reality Captured</h3>
+      <p className="relative mx-auto mt-6 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">
+        These answers will show where Carreon Construction needs better systems around estimating, leads,
+        admin, follow-up, photos, tools, and money flow — so the business can grow without burying Kane in
+        the parts that slow him down.
+      </p>
+      <button
+        type="button"
+        onClick={scrollToBlueprint}
+        className="relative mt-9 inline-flex min-h-14 items-center justify-center gap-3 border border-legacyGold/65 bg-legacyGold px-6 py-4 text-sm font-bold uppercase tracking-[0.14em] text-black shadow-[0_0_36px_rgba(212,166,74,0.24)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#e4bd67] focus:outline-none focus:ring-2 focus:ring-legacyGold focus:ring-offset-2 focus:ring-offset-obsidian sm:px-8"
+      >
+        Continue to Growth Blueprint
+        <ArrowDown size={18} strokeWidth={2.2} />
+      </button>
+    </div>
+  );
+}
+
 function IntroSection() {
   return (
     <section className="relative isolate flex min-h-screen items-center px-5 py-10 sm:px-8 lg:px-10">
@@ -496,21 +579,97 @@ function CraftSection() {
   );
 }
 
-function BusinessRealityPlaceholder() {
+function BusinessRealitySection() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [answers, setAnswers] = useState(() => businessRealityQuestions.map(() => ""));
+  const [isComplete, setIsComplete] = useState(false);
+  const activeQuestion = businessRealityQuestions[currentIndex];
+
+  function updateAnswer(value) {
+    setAnswers((currentAnswers) =>
+      currentAnswers.map((currentAnswer, index) => (index === currentIndex ? value : currentAnswer)),
+    );
+  }
+
+  function goBack() {
+    setCurrentIndex((index) => Math.max(0, index - 1));
+  }
+
+  function goNext() {
+    if (currentIndex === businessRealityQuestions.length - 1) {
+      setIsComplete(true);
+      return;
+    }
+
+    setCurrentIndex((index) => Math.min(businessRealityQuestions.length - 1, index + 1));
+  }
+
   return (
     <section
       id="business-reality-section"
       className="relative isolate flex min-h-screen items-center border-t border-white/10 bg-[#090808] px-5 py-20 sm:px-8 lg:px-10"
     >
       <BackgroundAtmosphere />
+      <div className="relative z-10 mx-auto w-full max-w-5xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="mb-4 text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-legacyGold/85 sm:text-xs">
+            Section 4: Business Reality
+          </p>
+          <h2 className="text-3xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
+            The Weight Behind the Work
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">
+            Now we name the bottlenecks, delays, scattered tools, and admin pressure that make a strong
+            construction business harder to carry than it should be.
+          </p>
+        </div>
+
+        <div className="mx-auto mt-9 max-w-4xl border-l border-legacyGold/35 bg-white/[0.035] px-5 py-5 text-left shadow-[0_20px_90px_rgba(0,0,0,0.28)] backdrop-blur-md sm:px-7 sm:py-6">
+          <p className="text-sm leading-7 text-zinc-300 sm:text-base sm:leading-8">
+            The craft is what built the reputation. The business side is what protects the time, cash flow,
+            and focus needed to keep that craft moving. This section is about being honest with the friction,
+            so the final blueprint can support Kane instead of adding more noise.
+          </p>
+        </div>
+
+        <BusinessRealityInsight />
+
+        {isComplete ? (
+          <BusinessRealityCompletion />
+        ) : (
+          <QuestionCard
+            activeQuestion={activeQuestion}
+            answer={answers[currentIndex]}
+            currentIndex={currentIndex}
+            total={businessRealityQuestions.length}
+            progressLabel="Reality"
+            finalButtonLabel="Complete Business Reality"
+            answerLabel="Business reality answer"
+            onAnswerChange={updateAnswer}
+            onBack={goBack}
+            onNext={goNext}
+          />
+        )}
+      </div>
+    </section>
+  );
+}
+
+function BlueprintPlaceholder() {
+  return (
+    <section
+      id="blueprint-section"
+      className="relative isolate flex min-h-screen items-center border-t border-white/10 bg-[#080707] px-5 py-20 sm:px-8 lg:px-10"
+    >
+      <BackgroundAtmosphere />
       <div className="relative z-10 mx-auto w-full max-w-3xl text-center">
         <p className="mb-4 text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-legacyGold/85 sm:text-xs">
           Intake Preview
         </p>
-        <h2 className="text-3xl font-semibold text-white sm:text-5xl">Section 4: Business Reality</h2>
+        <h2 className="text-3xl font-semibold text-white sm:text-5xl">Section 5: Growth Blueprint</h2>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">
-          Next, we’ll identify the bottlenecks, admin stress, estimating delays, lead issues, and business-side
-          problems that slow Kane down.
+          Next, we’ll turn the legacy, craft direction, and business reality into the first outline of the
+          website, AI support, estimating workflow, lead system, reviews, content, and monthly support plan.
         </p>
       </div>
     </section>
@@ -523,7 +682,8 @@ export default function App() {
       <IntroSection />
       <LegacySection />
       <CraftSection />
-      <BusinessRealityPlaceholder />
+      <BusinessRealitySection />
+      <BlueprintPlaceholder />
     </main>
   );
 }
