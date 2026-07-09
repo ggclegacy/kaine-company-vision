@@ -55,3 +55,18 @@ textarea {
     radial-gradient(circle at 40% 84%, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px);
   background-size: 19px 19px, 31px 31px, 47px 47px;
 }
+
+.question-card {
+  animation: rise 520ms ease-out both;
+}
+
+.question-card textarea {
+  background-image:
+    linear-gradient(rgba(212, 166, 74, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 2rem, 28px 28px;
+}
+
+.question-card textarea::selection {
+  background: rgba(212, 166, 74, 0.28);
+}
